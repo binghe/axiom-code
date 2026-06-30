@@ -1547,7 +1547,7 @@ Camm issued a fix. This used to read:
 (clines "static int mem_value(x ,i)object x;int i; { return ((short *)x)[i];}")
 \end{verbatim}
 \begin{chunk}{*}
-(clines "int mem_value(x ,i)object x;int i; { return ((short *)x)[i];}")
+(clines "int mem_value(object x, int i) { return ((short *)x)[i];}")
 
 (defentry memory-value-short(object int) (int "mem_value"))
 

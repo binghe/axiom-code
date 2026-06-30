@@ -85,8 +85,7 @@
 ;;stolen from AXIOM-XL src/strops.c
 #+(AND KCL (NOT ELF))
 (Clines 
-"int MYHASH(s)"
-"char *s;"
+"int MYHASH(char *s)"
 "{"
 " register unsigned int   h = 0;"
 " register int    c;"
@@ -110,8 +109,7 @@ Camm has rewritten it. This used to read:
 \begin{verbatim}
 #+(AND KCL (NOT ELF))
 (Clines
-"unsigned int MYCOMBINE(i,j)"
-"unsigned int i,j;"
+"unsigned int MYCOMBINE(unsigned int i, unsigned int j)"
 "{"
 "return ( (((j & 16777215) @<< 6)+i) % 1073741789);"
 "}"
@@ -120,8 +118,7 @@ Camm has rewritten it. This used to read:
 \begin{chunk}{*}
 #+(AND KCL (NOT ELF))
 (Clines
-"int MYCOMBINE(i,j)"
-"int i,j;"
+"int MYCOMBINE(int i, int j)"
 "{"
 "return ( (((((unsigned int)j) & 16777215) << 6)+((unsigned int)i)) % 1073741789);"
 "}"

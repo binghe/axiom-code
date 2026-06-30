@@ -381,6 +381,7 @@
   (gcl-hashchunks (gcl-read-file fromfile) noweb?)
   (when *chunknoise* (format t "PASS 2~%"))
   (maphash #'(lambda (key value)
+              (declare (ignore value))
               (if (search pattern key)
                (let ((filename key) helpfile)
                 (when noweb? (setq filename (subseq key 2 (- (length key) 2))))

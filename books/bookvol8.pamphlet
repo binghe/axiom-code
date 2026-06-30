@@ -3616,9 +3616,6 @@ cflow --emacs -l -n -b -T --omit-arguments viewman.c
 #include <bstring.h>
 #endif
 #include <errno.h>
-#if !defined(BSDplatform)
-#include <malloc.h>
-#endif
 #include <signal.h>
 #include <stdio.h>
 #include <string.h>
@@ -23303,19 +23300,8 @@ for SIGKILL or SIGSTOP
 
 \end{chunk}
 
-The MACOSX platform is broken because no matter what you do it seems to
-include files from [[/usr/include/sys]] ahead of [[/usr/include]]. On linux
-systems these files include themselves which causes an infinite regression
-of includes that fails. GCC gracefully steps over that problem but the
-build fails anyway. On MACOSX the [[/usr/include/sys]] versions 
-of files are badly broken with respect to the [[/usr/include]] versions.
-
 \begin{chunk}{bsdsignal.c}
-#if defined(MACOSXplatform)
-#include "/usr/include/signal.h"
-#else
-#include <signal.h> 
-#endif
+#include <signal.h>
 
 \getchunk{include/bsdsignal.h1}
 
@@ -23387,25 +23373,11 @@ propogate that platform variable.
 #include <stdio.h>
 \end{chunk}
 
-The MACOSX platform is broken because no matter what you do it seems to
-include files from [[/usr/include/sys]] ahead of [[/usr/include]]. On linux
-systems these files include themselves which causes an infinite regression
-of includes that fails. GCC gracefully steps over that problem but the
-build fails anyway. On MACOSX the [[/usr/include/sys]] versions 
-of files are badly broken with respect to the [[/usr/include]] versions.
-
 \begin{chunk}{cfuns-c.c}
 
-#if defined(MACOSXplatform)
-#include "/usr/include/unistd.h"
-#else
 #include <unistd.h>
-#endif
 #include <stdlib.h>
 #include <string.h>
-#if !defined(BSDplatform)
-#include <malloc.h>
-#endif
 #include <sys/types.h>
 #include <sys/stat.h>
 
@@ -23687,19 +23659,8 @@ Cursor_shape(int shape)
 #include <stdlib.h>
 \end{chunk}
 
-The MACOSX platform is broken because no matter what you do it seems to
-include files from [[/usr/include/sys]] ahead of [[/usr/include]]. On linux
-systems these files include themselves which causes an infinite regression
-of includes that fails. GCC gracefully steps over that problem but the
-build fails anyway. On MACOSX the [[/usr/include/sys]] versions 
-of files are badly broken with respect to the [[/usr/include]] versions.
-
 \begin{chunk}{edin.c}
-#if defined(MACOSXplatform)
-#include "/usr/include/unistd.h"
-#else
 #include <unistd.h>
-#endif
 #include <string.h>
 #include <stdio.h>
 #include <sys/types.h>
@@ -24802,19 +24763,8 @@ everywhere.
 #endif
 \end{chunk}
 
-The MACOSX platform is broken because no matter what you do it seems to
-include files from [[/usr/include/sys]] ahead of [[/usr/include]]. On linux
-systems these files include themselves which causes an infinite regression
-of includes that fails. GCC gracefully steps over that problem but the
-build fails anyway. On MACOSX the [[/usr/include/sys]] versions 
-of files are badly broken with respect to the [[/usr/include]] versions.
-
 \begin{chunk}{fnct-key.c}
-#if defined(MACOSXplatform)
-#include "/usr/include/unistd.h"
-#else
 #include <unistd.h>
-#endif
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
@@ -26278,20 +26228,12 @@ build fails anyway. On MACOSX the [[/usr/include/sys]] versions
 of files are badly broken with respect to the [[/usr/include]] versions.
 
 \begin{chunk}{sockio-c.c}
-#if defined(MACOSXplatform)
-#include "/usr/include/unistd.h"
-#else
 #include <unistd.h>
-#endif
 #include <sys/time.h>
 #include <sys/stat.h>
 #include <errno.h>
 #include <string.h>
-#if defined(MACOSXplatform)
-#include "/usr/include/signal.h"
-#else
 #include <signal.h>
-#endif
 
 #if defined(SGIplatform)
 #include <bstring.h>
@@ -27892,19 +27834,8 @@ most closely matches our requested RGB values.
 #include <stdlib.h>
 \end{chunk}
 
-The MACOSX platform is broken because no matter what you do it seems to
-include files from [[/usr/include/sys]] ahead of [[/usr/include]]. On linux
-systems these files include themselves which causes an infinite regression
-of includes that fails. GCC gracefully steps over that problem but the
-build fails anyway. On MACOSX the [[/usr/include/sys]] versions 
-of files are badly broken with respect to the [[/usr/include]] versions.
-
 \begin{chunk}{util.c}
-#if defined(MACOSXplatform)
-#include "/usr/include/unistd.h"
-#else
 #include <unistd.h>
-#endif
 #include <sys/types.h>
 #include <stdio.h>
 #include <errno.h>
@@ -28024,26 +27955,11 @@ getWindowSizeXY(Display *display,Window w)
 #include <stdlib.h>
 \end{chunk}
 
-The MACOSX platform is broken because no matter what you do it seems to
-include files from [[/usr/include/sys]] ahead of [[/usr/include]]. On linux
-systems these files include themselves which causes an infinite regression
-of includes that fails. GCC gracefully steps over that problem but the
-build fails anyway. On MACOSX the [[/usr/include/sys]] versions 
-of files are badly broken with respect to the [[/usr/include]] versions.
-
 \begin{chunk}{wct.c}
-#if defined(MACOSXplatform)
-#include "/usr/include/unistd.h"
-#else
 #include <unistd.h>
-#endif
 #include <string.h>
 #include <fcntl.h>
-#if defined(MACOSXplatform)
-#include "/usr/include/time.h"
-#else
 #include <time.h>
-#endif
 #include <ctype.h>
 #include <sys/types.h>
 #include <sys/stat.h>
@@ -28734,9 +28650,6 @@ find_wct(void)
 
 #include <stdio.h>
 #include <stdlib.h>
-#if !defined(BSDplatform)
-#include <malloc.h>
-#endif
 
 #include <X11/Xlib.h>
 #include <X11/Xutil.h>
@@ -28936,9 +28849,6 @@ XDitherArcs(Display *display,Drawable  drawable, GC gc, XArc *arcs,int narcs)
 #ifndef MSYSplatform
 
 #include <stdio.h>
-#if !defined(BSDplatform)
-#include <malloc.h>
-#endif
 #include <stdlib.h>
 
 #include <X11/Xlib.h>
